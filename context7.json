@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "typed-struct",
+  "description": "A JavaScript and TypeScript library for defining binary buffer-backed structures for serialization and deserialization. Supports numeric fields, bit fields, strings, nested structures, arrays, variable-length buffers and custom checksums in Node.js and browsers.",
+  "excludeFolders": [
+    ".github",
+    "node_modules",
+    "build",
+    "coverage"
+  ],
+  "rules": [
+    "Define binary layouts with the Struct builder and compile them before creating instances. Use the compiled class raw(instance) method to access the underlying buffer.",
+    "For variable-length buffers, allocate the compiled class baseSize plus the payload length. Only a checksum field can follow a dynamic buffer.",
+    "When a checksum callback is provided, call the compiled class crc(instance, true) after populating the fields to calculate and store the checksum."
+  ]
+}
